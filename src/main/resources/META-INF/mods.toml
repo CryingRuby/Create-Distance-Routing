@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="Not specified"
+
+[[mods]]
+modId="create_distance_routing"
+version="1.0.0"
+displayName="Create: Distance Routing"
+displayURL="https://mcreator.net"
+credits="Created using mod maker MCreator - https://mcreator.net/about"
+authors="Ruben, MCreator"
+
+# Start of user code block mod configuration
+# End of user code block mod configuration
+
+[[dependencies.create_distance_routing]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.create_distance_routing]]
+modId="create"
+mandatory=true
+versionRange="[6.0.8,6.1.0]"
+ordering="NONE"
+side="BOTH"
+
+# Start of user code block dependencies configuration
+# End of user code block dependencies configuration

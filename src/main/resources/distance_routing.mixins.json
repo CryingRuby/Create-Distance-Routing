@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "com.cryingruby.myaddon.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "myaddon.refmap.json",
+  "mixins": [
+    "LogisticsManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
