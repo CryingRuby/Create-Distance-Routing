@@ -1,8 +1,9 @@
 {
   "required": true,
-  "package": "com.cryingruby.createdistancerouting.mixins",
+  "minversion": "0.8",
+  "package": "com.cryingruby.createdistancerouting.mixin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "myaddon.refmap.json",
+  "refmap": "createdistancerouting.refmap.json",
   "mixins": [
     "DistanceRoutingMixin"
   ],

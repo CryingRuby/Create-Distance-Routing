@@ -1,11 +1,26 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
 plugins {
     id 'eclipse'
     id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+    id 'idea'
+    id 'maven-publish'
 }
 
+apply plugin: 'org.spongepowered.mixin'
+
 version = '1.0'
-group = 'com.yourname.modid'
-archivesBaseName = 'modid'
+group = 'com.cryingruby.create_distance_routing'
+archivesBaseName = 'create_distance_routing'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -23,10 +38,13 @@ minecraft {
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
 
+            //create mixin refmap remapping
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            args "-mixin.config=distance_routing_mixins.json"
+
             mods {
-                examplemod {
-                    source sourceSets.main
-                }
             }
         }
 
@@ -37,9 +55,6 @@ minecraft {
             property 'forge.logging.console.level', 'debug'
 
             mods {
-                examplemod {
-                    source sourceSets.main
-                }
             }
         }
     }
@@ -49,6 +64,11 @@ repositories {
     maven { url = "https://maven.createmod.net/" }
     maven { url = "https://maven.ithundxr.dev/mirror" }
     maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
+}
+
+mixin {
+    add sourceSets.main, "createdistancerouting.refmap.json"
+    config "distance_routing_mixins.json"
 }
 
 dependencies {
@@ -63,6 +83,8 @@ dependencies {
 
     implementation(fg.deobf("com.tterrag.registrate:Registrate:${registrate_version}"))
 
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.4.1"))
     implementation("io.github.llamalad7:mixinextras-forge:0.4.1")
 }
@@ -71,9 +93,10 @@ dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
 }
 
+
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
 
-apply from: 'mcreator.gradle'
 
